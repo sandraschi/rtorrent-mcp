@@ -169,3 +169,7 @@ remove_description_params.py
 # Native binaries build cache
 native/resources/
 native/binaries/
+
+# editor and agent backup files
+*.bak-*
+*.bak_*
