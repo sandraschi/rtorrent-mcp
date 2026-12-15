@@ -103,3 +103,17 @@ RTORRENT_SAMPLING_MODEL=llama3.2
 - **Ollama endpoint**: Must include `/v1` suffix (default is correct).
 - **REST bridge**: `/api/*` on 10910 — health, capabilities, skills, llm/discover, ai/chat, rtorrent/*, search/nyaa, search/piratebay, normalize/filename, plex/status, plex/scan, plex/ingest, fleet/apps, v1/diagnostics (CUA).
 - **Coverage**: `--cov-fail-under=55` (2026-08-25: 238 tests green at 59.44%).
+
+
+## Fleet rules: line endings and branches
+
+- Line endings are LF only (UTF-8, no BOM); only `.bat` and `.cmd` keep CRLF. The repo's
+  `.gitattributes` (`* text=auto eol=lf`) and `.editorconfig` enforce this; do not remove or
+  loosen them. If a tool wrote CRLF, convert your own files back to LF before committing, and
+  never commit a whole-file line-ending diff.
+- One trunk: work on the default branch. Do not leave `agent/*`, feature or WIP branches behind.
+  If a risky change needs isolation, use a short-lived branch or worktree, rebase it onto the
+  trunk, merge it and delete it before you finish.
+- Before pushing, `git fetch` and rebase onto the remote trunk. Never force-push the trunk.
+- Full rules: `mcp-central-docs/templates/agent_kit/AGENTS.md` and
+  `mcp-central-docs/standards/GIT_AND_GITHUB.md`.
