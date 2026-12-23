@@ -23,8 +23,8 @@ services:
       - ./watch:/watch
       - ./logs:/logs
     ports:
-      - "12224:8000"  # XMLRPC port through nginx (avoiding ports ending in 00/000)
-      - "12222:8080"  # Web UI (ruTorrent) - custom port
+      - "127.0.0.1:12224:8000"  # XMLRPC port through nginx (avoiding ports ending in 00/000)
+      - "127.0.0.1:12222:8080"  # Web UI (ruTorrent) - custom port
       - "51413:51413"  # Incoming connections (peer port; adjust if this conflicts too)
       # Host 16881 avoids conflict when another app already binds 0.0.0.0:6881/udp (qBittorrent, old Docker, etc.)
       - "16881:6881/udp"
